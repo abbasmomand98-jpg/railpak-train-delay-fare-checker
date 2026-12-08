@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailPak — Train Delay &amp; Fare Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">R</span> RailPak</div>
+  <p class="tagline">6 hours late. You knew at home. — Train delay &amp; fare checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person, trip and date shown here is invented for this UX concept demo. These are NOT real bookings. The fares and times (checked Nov 2026) and the fog facts (Jan 2026 / Dec 2026) are real facts. Always check the live delay and fare on the Rabta app before you travel.</p>
+</header>
+
+<nav class="tabs" aria-label="RailPak sections">
+  <button id="tab-delay" class="tab-btn active" data-tab="delay">Delay Checker</button>
+  <button id="tab-fare" class="tab-btn" data-tab="fare">Fare Compare</button>
+  <button id="tab-trips" class="tab-btn" data-tab="trips">My Trips</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <!-- Delay checker -->
+  <section class="card" id="section-delay">
+    <p class="eyebrow">DELAY CHECKER — DECEMBER FOG SEASON · 8 DEC 2026</p>
+    <h2>6 hours late. You knew at home.</h2>
+    <p class="hint">December fog season in Punjab: trains slow down and delays build up — average delays 3–8 hours (trackmytrain.com.pk). Pick a train and a date, set the fog delay, and see the scheduled arrival against the expected one — and the time to leave home.</p>
+    <h3>Check a train's delay</h3>
+    <div class="verify-row">
+      <label>Train
+        <select id="delay-train"></select>
+      </label>
+      <label>Date
+        <input id="delay-date" type="date" value="2026-12-08">
+      </label>
+      <label>Delay (hours)
+        <input id="delay-hours" type="range" min="0" max="8" step="0.5" value="4.5">
+      </label>
+      <span id="delay-hours-label" class="hint">4h 30m late</span>
+      <button id="delay-btn">Check this delay</button>
+    </div>
+    <div id="delay-result"></div>
+    <p id="delay-summary" class="hint"></p>
+    <h3>All 6 Karachi–Lahore trains — fares checked Nov 2026</h3>
+    <div id="trains-list"></div>
+    <div class="alert warn"><strong>JAN 2026 — KARACHI EXPRESS 6H 45M LATE</strong><p>In January 2026 Pakistan Railways issued a revised fog schedule: Karakoram Express left 3h late, Karachi Express 6h 45m late, Millat Express 6h+ late. A 17:30 departure effectively left at 00:15. Fog usually lifts by late morning — travel between 10am and 6pm.</p></div>
+  </section>
+
+  <!-- Fare compare -->
+  <section class="card" id="section-fare" style="display:none">
+    <p class="eyebrow">FARE COMPARE — KARACHI–LAHORE · 1,228 KM · FARES CHECKED NOV 2026</p>
+    <h2>Rs 11,250 for the family.</h2>
+    <p class="hint">Usman Tariq, 31, Rawalpindi, travels to Karachi every month for work. Two adults and two children (ages 5 and 8), Karachi to Lahore, economy: Khyber Mail costs Rs 11,250 — the cheapest. Children aged 3–10 travel at half fare, and the fare is applied automatically. Fares last revised 9 Mar 2026 — confirm on Rabta before booking.</p>
+    <h3>Compare fares for your party</h3>
+    <div class="verify-row">
+      <label>Route
+        <select id="fare-route"></select>
+      </label>
+      <label>Class
+        <select id="fare-class"></select>
+      </label>
+      <label>Adults
+        <input id="fare-adults" type="number" value="2" min="0" step="1">
+      </label>
+      <label>Children (ages 3–10, half fare)
+        <input id="fare-children" type="number" value="2" min="0" step="1">
+      </label>
+      <button id="fare-btn">Compare fares</button>
+    </div>
+    <div id="fare-result"></div>
+    <p id="fare-summary" class="hint"></p>
+    <div class="alert ok"><strong>GREEN LINE IS RS 5,550 MORE BUT 5H 40M FASTER</strong><p>Same family of 4, economy: Khyber Mail Rs 11,250 (22h 15m) vs Green Line Rs 16,800 (16h 35m). Four adults: Khyber Mail Rs 15,000 vs Green Line Rs 22,400 — Rs 7,400 more. Tezgam AC Sleeper for 4 adults is Rs 59,400. Lahore to Rawalpindi (375 km, 4–5h): economy Rs 1,250 vs AC Standard Rs 2,300 — Rs 1,050 more for AC.</p></div>
+  </section>
+
+  <!-- My trips -->
+  <section class="card" id="section-trips" style="display:none">
+    <p class="eyebrow">MY TRIPS — SAVED TRIPS WITH LIVE STATUS · 8 DEC 2026</p>
+    <h2>Your trips. One glance.</h2>
+    <p class="hint">Three sample trips for Usman: tonight's Green Line to Lahore, the family Khyber Mail booked on Rabta, and the Awam to Rawalpindi running late in the fog. Tap "Check this train" on any trip to load it into the delay checker.</p>
+    <div id="trips-list"></div>
+    <p id="trips-note" class="hint"></p>
+    <div class="alert ok"><strong>PAKISTAN RAILWAYS HELPLINE 117</strong><p>E-ticketing is the Rabta app. Book there, keep your PNR — no PNR, no booking. Karachi–Lahore is 1,228 km with about 8 million passengers a year. Fog lifts by late morning — travel 10am–6pm.</p></div>
+  </section>
+
+  <!-- Spotter -->
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · TRAIN QUIZ</p>
+    <h2>Spot the trap. Before you travel.</h2>
+    <p class="hint">Usman Tariq, 31, Rawalpindi — the train is hours late in fog and the station is full of people selling shortcuts. Test yourself on the eight traps every train traveller should know, then check the full list.</p>
+    <h3>The train trap — true or false?</h3>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 right means you know the traps before you buy a ticket wrong.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Know your train</h3>
+    <div id="facts-strip"></div>
+    <h3>Before you travel — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>KNOW THE DELAY. PACK FOR IT.</strong><p>This demo is a guide, not Pakistan Railways. Fares and times are real (checked Nov 2026); fog facts are Jan / Dec 2026. Trips, people and dates shown here are sample — always check the live delay and fare on the Rabta app before you travel.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>RailPak is an unofficial UX concept by Muhammad Abbas Khan — not Pakistan Railways, and not affiliated with any body named here. All people, trips and dates are sample data. The fares and times (checked Nov 2026) and the fog facts (Jan 2026 / Dec 2026) are real facts — always check the live delay and fare on the Rabta app before you travel.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
